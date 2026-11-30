@@ -104,10 +104,15 @@ Part 4 on the slide "Optional: Bob checks the fix in the browser", or skip that 
 
 ## Parts 2–4 — live in your fresh copy (24 min)
 
-### Part 2 — the bug appears (4 min)
-1. Start backend and frontend. List view: tick a todo as done.
-2. Switch to **Board**: the card is still in *To Do*.
-3. Say: "Every PR was reviewed and green. The bug is *between* the features: Kanban
+### Part 2 — the bug appears (5 min)
+1. Start backend and frontend.
+2. Bob, new conversation in *Agent* mode:
+   `Add 10 Todos to the app. Vary low, medium, high, the priorities and at least one todo due today.`
+   Reload the page: ten todos, mixed priorities, one due today. Say: "Bob also helps with
+   the boring parts, like test data."
+3. List view: tick a todo as done.
+4. Switch to **Board**: the card is still in *To Do*.
+5. Say: "Every PR was reviewed and green. The bug is *between* the features: Kanban
    syncs `status → completed`, but nobody syncs `completed → status`."
 
 ### Part 3, step 1 — your key first (3 min)

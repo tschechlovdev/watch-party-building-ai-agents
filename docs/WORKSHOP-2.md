@@ -202,7 +202,19 @@ Terminal 2, the frontend (port 5173):
 ```bash
 cd todo-app/frontend && npm install && npm run dev
 ```
-Open <http://localhost:5173>, then:
+Open <http://localhost:5173>. The list is still empty, so let Bob fill it. In Bob, start a
+new conversation in **Agent** mode and send:
+```text
+Add 10 Todos to the app.
+Vary low, medium, high, the priorities and at least one todo due today.
+```
+Bob adds them through the running backend. Reload the page: you see ten todos with
+different priorities, one of them due today.
+
+> If Bob starts to change code instead, stop it and add: "Use the API of the running
+> backend on port 5000."
+
+Then:
 
 1. In the **list view**, tick a todo as done.
 2. Switch to the **Board**.
