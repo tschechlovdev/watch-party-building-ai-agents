@@ -78,12 +78,18 @@ your issues, pull requests and GitHub Actions runs (and your Bobcoins) stay your
 | Bob API key of type *Inference* | You have the key saved | Part 3 |
 | *(Optional)* [Bob Shell](#bob-shell-optional) | `bob --version` | Try it out |
 
-**Install `gh` before the session.** It is not part of macOS, Windows or Git:
+**Install `gh` before the session.** It is not part of macOS, Windows or Git.
 
+macOS:
 ```bash
-brew install gh                      # macOS
-winget install --id GitHub.cli       # Windows
-# Linux: see https://cli.github.com
+brew install gh
+```
+Windows:
+```bash
+winget install --id GitHub.cli
+```
+Linux: see <https://cli.github.com>. Then log in and follow the browser prompt:
+```bash
 gh auth login --hostname github.com --git-protocol https --web
 ```
 
@@ -104,8 +110,9 @@ needs Node.js 24+:
 ```bash
 npm install -g @ibm/bob
 bob --version
-bob chat --mode orchestrator-agent     # first start: accept the license and log in
+bob chat --mode orchestrator-agent
 ```
+The first start asks you to accept the license and to log in.
 Not working? Ask Bob in the IDE: `Help me install and log in to Bob Shell.`
 
 ### Create your copy from the template
@@ -187,10 +194,13 @@ Nothing to do here. Your `main` already has the result. Want to do it yourself? 
 
 ### Do it yourself
 
-Start the app from `main`:
+Start the app from `main`, in two terminals. Terminal 1, the backend (port 5000):
 ```bash
-cd todo-app/backend && uv run python app.py           # terminal 1, port 5000
-cd todo-app/frontend && npm install && npm run dev     # terminal 2, port 5173
+cd todo-app/backend && uv run python app.py
+```
+Terminal 2, the frontend (port 5173):
+```bash
+cd todo-app/frontend && npm install && npm run dev
 ```
 Open <http://localhost:5173>, then:
 
@@ -247,10 +257,11 @@ see **nothing** while pasting: the input is hidden on purpose. The script stores
 key as the secret `BOB_API_KEY`, creates the labels and sets `BOB_ENABLED=true`. You
 don't need to `export` anything.
 
-Check it:
+Check it: `gh secret list` shows `BOB_API_KEY` (the value is never shown again), and
+`gh variable list` shows `BOB_ENABLED` with the value `true`.
 ```bash
-gh secret list      # shows BOB_API_KEY (the value is never shown again)
-gh variable list    # shows BOB_ENABLED  true
+gh secret list
+gh variable list
 ```
 
 <details>
@@ -413,10 +424,13 @@ feature) and cost more Bobcoins than the bug parts.
 
 **Optional first: the feature requests as GitHub issues.** The requests live as files in
 `feature-requests/`. To work from GitHub issues like a real team, create them in your copy
-(features that are already built are skipped):
+(features that are already built are skipped). First see what it would create:
 ```bash
-./scripts/create-feature-issues.sh --dry-run   # show what it would create
-./scripts/create-feature-issues.sh             # one issue per feature, label "feature"
+./scripts/create-feature-issues.sh --dry-run
+```
+Then create one issue per feature, with the label `feature`:
+```bash
+./scripts/create-feature-issues.sh
 ```
 Then you can start the orchestrator from an issue URL instead of a file.
 
@@ -435,12 +449,12 @@ Start from `checkpoint/0-start` ([Go back in time](#go-back-in-time-optional)).
 3. When the orchestrator prints its final report, start the app (see Part 2), switch to
    **Board** and drag a card to *Done*.
 4. Open a pull request and merge it into **your** `main`. The orchestrator's final
-   report prints these commands. `Closes #<n>` closes the issue when the PR is merged:
+   report prints these commands. `Closes #<n>` closes the issue when the PR is merged (no
+issues created? use `--body "Kanban board"` instead):
    ```bash
    git add -A && git commit -m "feat: kanban board"
    git push -u origin feature/kanban-board
    gh pr create --base main --title "feat: kanban board" --body "Closes #<n>"
-   # no issues created? use --body "Kanban board" instead
    gh pr merge --merge
    git switch main && git pull
    ```
@@ -516,9 +530,14 @@ Please run the full workflow for feature-requests/add-tags.md
 
 ## After the workshop
 
+Stop all Bob runs and remove your key:
 ```bash
-gh variable set BOB_ENABLED --body false   # stop all Bob runs
-gh secret delete BOB_API_KEY               # remove your key
-git worktree list                          # any worktree folders left?
-git worktree remove ../my-agent-team-<name>   # for each one, then: git worktree prune
+gh variable set BOB_ENABLED --body false
+gh secret delete BOB_API_KEY
+```
+Any worktree folders left? Remove each one, then prune:
+```bash
+git worktree list
+git worktree remove ../my-agent-team-<name>
+git worktree prune
 ```

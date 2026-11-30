@@ -31,8 +31,9 @@ The same team works in two places:
 gh repo create my-agent-team --public --clone \
   --template tschechlovdev/watch-party-building-ai-agents
 cd my-agent-team
-cd todo-app/backend && uv run pytest -q && cd ../..     # 93 passed
+cd todo-app/backend && uv run pytest -q && cd ../..
 ```
+The tests should end with **93 passed**.
 
 Open the folder in Bob, start a new conversation in **SDLC Orchestrator Agent** mode, and
 try:

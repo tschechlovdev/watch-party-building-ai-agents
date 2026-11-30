@@ -246,16 +246,14 @@ When `current-role: done` is set in the workflow document, produce:
 
 ## How to try the feature
 
-### Start the backend
+### Start the backend (runs at http://localhost:5000)
 cd todo-app/backend
 uv run python app.py
-# Backend runs at http://localhost:5000
 
-### Start the frontend
+### Start the frontend (runs at http://localhost:5173; npm install only the first time)
 cd todo-app/frontend
-npm install      # first time only
+npm install
 npm run dev
-# Frontend runs at http://localhost:5173
 
 ### What to click / test in the UI
 <concrete steps derived from the acceptance criteria — not a verbatim copy>
@@ -266,6 +264,9 @@ npm run dev
 In the pull request commands, keep `--body "Closes #<issue>"` only if the feature
 came from a GitHub issue (fill in its number, so merging the PR closes the issue).
 Otherwise use `--body "Built by the Bob SDLC team"`.
+
+Never put `#` comments into commands you print: many shells don't accept them when
+pasted. Put explanations on their own line, outside the commands.
 
 The "What to click / test" steps must be concrete UI actions for a non-technical
 user, derived from the acceptance criteria in the workflow document.

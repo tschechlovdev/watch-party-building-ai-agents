@@ -61,9 +61,9 @@ Run the existing backend test suite to make sure your environment is properly se
 ```bash
 cd todo-app/backend
 uv run pytest
-# Expected: 17 passed
 cd ../..
 ```
+Expected: **17 passed**.
 
 ---
 
@@ -186,10 +186,12 @@ for the full flow.
 4. **Copy the key now.** It is shown only once.
 5. Save it somewhere safe (a password manager), never in a file in the repo. You don't
    need to `export` it: `./scripts/setup-bug-factory.sh` asks for it with hidden input.
-6. *(Optional)* Test the key with Bob Shell. Only for this test, put it into your shell:
+6. *(Optional)* Test the key with Bob Shell (needs Node.js 24+). Only for this test, put
+   it into your shell: run the first line, paste the key (the input is hidden) and press
+   Enter.
    ```bash
-   read -rs BOB_API_KEY && export BOB_API_KEY   # paste, then press Enter (input hidden)
-   npm install -g @ibm/bob            # needs Node.js 24+
+   read -rs BOB_API_KEY && export BOB_API_KEY
+   npm install -g @ibm/bob
    bob run --accept-license "Say hello"
    ```
 
@@ -236,9 +238,12 @@ Your key goes only to GitHub's secret store and is never written to disk.
 
 ### 7.4 Run the demo
 
+Open the demo issue (or open an issue with the label `bug` yourself), then watch the run
+(or the Actions tab):
+
 ```bash
-./scripts/setup-bug-factory.sh --demo-issue    # or open an issue with label "bug" yourself
-gh run watch                                    # or watch the Actions tab
+./scripts/setup-bug-factory.sh --demo-issue
+gh run watch
 ```
 
 What you should see:

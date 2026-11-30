@@ -106,7 +106,9 @@ Code Review (Read-only check against Acceptance Criteria)
    ```bash
    git clone https://github.com/tschechlovdev/watch-party-building-ai-agents.git
    cd watch-party-building-ai-agents
-   # main has moved on to Part 2. Go back to the state of Part 1:
+   ```
+   `main` has moved on to Part 2. Go back to the state of Part 1:
+   ```bash
    git fetch origin checkpoint/0-start
    git restore --source=FETCH_HEAD --staged --worktree :/
    ```
@@ -115,9 +117,9 @@ Code Review (Read-only check against Acceptance Criteria)
    ```bash
    cd todo-app/backend
    uv run pytest
-   # Expected: 17 passed (on checkpoint/0-start)
    cd ../..
    ```
+   Expected: **17 passed** (on `checkpoint/0-start`).
 
 3. **Open the Project in IBM Bob:**
    * Open the IBM Bob desktop application (or Bob inside VS Code).
