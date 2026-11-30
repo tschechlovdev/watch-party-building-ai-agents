@@ -160,7 +160,9 @@ Always before the issue: the factory only reacts to new `bug` issues while it is
 
 **Outlook:** only say what is confirmed about Bob's remote agents. The message: the
 factory light already has the shape (event → agents in the cloud → PR); remote agents
-move the same modes, skills and handoff files off the GitHub runner.
+move the same modes, skills and handoff files off the GitHub runner. Already today, for many agents on
+your own machine: herdr with [bob-herdr-hooks](https://github.com/tschechlovdev/bob-herdr-hooks)
+(link on the outlook slide).
 
 **"How much autonomy?":** "Triage only, fix on request, auto-fix for small bugs, or
 auto-merge without anyone looking. How far you go is your decision; there is no right

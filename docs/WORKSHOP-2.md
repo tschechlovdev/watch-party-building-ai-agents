@@ -352,6 +352,11 @@ agents: the same modes, skills and markdown handoff files, running in Bob's clou
 instead of on a GitHub runner, for features as well as bugs, longer and more of them
 at once.
 
+**Many agents side by side, today:** run several Bob Shells in
+[herdr](https://github.com/herdrdev/herdr), a terminal for coding agents. With
+[bob-herdr-hooks](https://github.com/tschechlovdev/bob-herdr-hooks), herdr shows which Bob
+is working or idle and reopens the same task after a restart.
+
 **How much autonomy do you give your agents?** Triage only, fixes on request, auto-fix
 for small bugs, or auto-merge without anyone looking: that is your decision, there is
 no right or wrong. Our advice: keep a person as the final gate who reviews and merges.
@@ -488,6 +493,9 @@ issues (see above).
      cd ../my-agent-team-tags
      bob chat --mode orchestrator-agent "Please run the full workflow for https://github.com/<your-login>/my-agent-team/issues/<n>"
      ```
+     Tip: in [herdr](https://github.com/herdrdev/herdr) with
+     [bob-herdr-hooks](https://github.com/tschechlovdev/bob-herdr-hooks) you see at a glance
+     which of the Bobs is working and which one is waiting for you.
 3. When a pipeline is done, open its PR from inside that worktree:
    ```bash
    git add -A && git commit -m "feat: <feature>" && git push -u origin HEAD
