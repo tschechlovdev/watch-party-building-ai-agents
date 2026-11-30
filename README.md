@@ -31,8 +31,9 @@ The same team works in two places:
 gh repo create my-agent-team --public --clone \
   --template tschechlovdev/watch-party-building-ai-agents
 cd my-agent-team
-cd todo-app/backend && uv run pytest -q && cd ../..     # 93 passed
+cd todo-app/backend && uv run pytest -q && cd ../..
 ```
+The tests should end with **93 passed**.
 
 Open the folder in Bob, start a new conversation in **SDLC Orchestrator Agent** mode, and
 try:
@@ -44,20 +45,16 @@ When I tick a todo as done in the list view, it still shows up in "To Do" on the
 Needs: Bob, Python 3.11+ with `uv`, Node.js 18+, Git, and the GitHub CLI `gh`.
 For the Bug Factory also a Bob API key ([`docs/WORKSHOP-2.md`, Part 3](docs/WORKSHOP-2.md#part-3--turn-on-the-factory-then-let-the-orchestrator-file-the-issue)). Set it up **before** you file the bug issue.
 
-## What is on `main`, and how to go back
+## What is on `main`
 
 `main` is where Part 2 starts: the todo app with a Kanban board, due dates, priorities
 and search, all built by the agent team, **and one bug** between those features (plus a
-second one, hidden, for you to find: [Bug #2](docs/WORKSHOP-2.md#bug-2-find-it-yourself)). Earlier
-states are on checkpoint branches:
+second one, hidden, for you to find: [Bug #2](docs/WORKSHOP-2.md#bug-2-find-it-yourself)).
+Two feature requests are still open (tags, analytics dashboard), and there are more
+[feature ideas](docs/WORKSHOP-2.md#feature-ideas) to build with the team.
 
-| State | Branch |
-|---|---|
-| End of Part 1: plain todo app + agent team | `checkpoint/0-start` |
-| + Kanban board | `checkpoint/1-kanban` |
-| + due dates, priorities, search, the bug | `main` |
-
-How to copy a checkpoint into your own repo: [`docs/WORKSHOP-2.md`, Go back in time](docs/WORKSHOP-2.md#go-back-in-time-optional).
+The state at the end of Part 1 (plain todo app + agent team) is on the branch
+`checkpoint/0-start`, for [Part 1](docs/WORKSHOP-1.md).
 
 ## How it works
 

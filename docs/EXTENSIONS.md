@@ -76,8 +76,9 @@ A normal `git clone` ties you to one checked-out branch at a time. `git worktree
 
 ### How to set it up
 
+From the repo root, create a worktree for each feature:
+
 ```bash
-# From the repo root — create a worktree for each feature
 git worktree add ../watch-party-due-dates  -b feature/add-due-dates
 git worktree add ../watch-party-search     -b feature/add-search
 git worktree add ../watch-party-tags       -b feature/add-tags
@@ -87,8 +88,8 @@ Open each `../watch-party-<feature>/` folder as a **separate Bob workspace** (Fi
 
 All three pipelines run concurrently, write to their own workflow documents, and commit to separate branches. When a pipeline finishes, merge its branch back into `main`.
 
+Clean up finished worktrees (repeat for the others):
+
 ```bash
-# Clean up finished worktrees
 git worktree remove ../watch-party-due-dates
-# repeat for the others
 ```

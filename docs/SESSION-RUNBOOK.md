@@ -18,7 +18,7 @@ script: [`BUG-FACTORY-DEMO.md`](BUG-FACTORY-DEMO.md).
 | 0:20 | 3 Key + issue | "Hands-on 3: your key first", "Bug or feature?" | Key setup, then the orchestrator files the issue | Live |
 | 0:28 | 4 Factory | Bug Factory section | Triage → auto-fix → PR (+ optional Video 3) | Live |
 | 0:40 | 5 Outlook | Remote agents, "How much autonomy?" | — | Slides |
-| 0:45 | Try it out | "Go back in time", "Try it out!" | — | Slides |
+| 0:45 | Try it out | "Try it out!" | — | Slides |
 | 0:48 | Q&A | QR code / repo link | — | |
 
 **For people following live:** a fresh copy of the template already has the bug. They
@@ -36,10 +36,6 @@ key, set up **before** the orchestrator files the issue (Part 3).
   wrong live.
 - [ ] Your Bob API key in your password manager. Never show its value on screen.
 - [ ] The workshop repo has `BOB_ENABLED=true` (`gh variable list -R tschechlovdev/watch-party-building-ai-agents`).
-- [ ] **Checkpoints are current.** The go-back command copies *all* files of a checkpoint,
-  including `docs/` and `.bob/`. If `main` changed after a checkpoint was made, rebuild
-  it: take `main` and put the app code of that state on top (`todo-app/`,
-  `feature-workflows/`, `feature-requests/`). Test it once in a fresh copy.
 - [ ] Bob IDE: a fresh conversation in *SDLC Orchestrator Agent* mode, font size large.
 - [ ] Browser tabs: your live copy (Issues, Actions, Pull requests), bob.ibm.com
   (API keys page), the app on `localhost:5173`, and the backup fix PR.
@@ -59,7 +55,7 @@ The slides from Part 1 carry a *From Part 1* tag: go through them quickly. Then:
 
 ### Video 1 — The Kanban feature (4 minutes, already recorded)
 
-Caption: **"Build it yourself: WORKSHOP-2.md → Build it yourself, A"**. The setup check
+Caption: **"Try it yourself: WORKSHOP-2.md → Build it yourself, A"**. The setup check
 in the video says *17 passed*: that was the state before the features. On today's `main`
 it is 93. Cut that shot or say so.
 
@@ -76,7 +72,7 @@ it is 93. Cut that shot or say so.
 
 ### Video 2 — Three features in parallel (3 minutes, already recorded)
 
-Caption: **"Build it yourself: WORKSHOP-2.md → Build it yourself, B"**.
+Caption: **"Try it yourself: WORKSHOP-2.md → Build it yourself, B"**.
 
 | # | Shot | Show on screen | Say |
 |---|---|---|---|
@@ -104,10 +100,15 @@ Part 4 on the slide "Optional: Bob checks the fix in the browser", or skip that 
 
 ## Parts 2–4 — live in your fresh copy (24 min)
 
-### Part 2 — the bug appears (4 min)
-1. Start backend and frontend. List view: tick a todo as done.
-2. Switch to **Board**: the card is still in *To Do*.
-3. Say: "Every PR was reviewed and green. The bug is *between* the features: Kanban
+### Part 2 — the bug appears (5 min)
+1. Start backend and frontend.
+2. Bob, new conversation in *Agent* mode:
+   `Add 10 Todos to the app. Vary low, medium, high, the priorities and at least one todo due today.`
+   Reload the page: ten todos, mixed priorities, one due today. Say: "Bob also helps with
+   the boring parts, like test data."
+3. List view: tick a todo as done.
+4. Switch to **Board**: the card is still in *To Do*.
+5. Say: "Every PR was reviewed and green. The bug is *between* the features: Kanban
    syncs `status → completed`, but nobody syncs `completed → status`."
 
 ### Part 3, step 1 — your key first (3 min)
@@ -133,9 +134,14 @@ Always before the issue: the factory only reacts to new `bug` issues while it is
    complex bug it would stop here and wait for a person to add `bob-fix`."
 3. Actions tab: the fix run with Engineer, Reviewer and the test gate (about 5 min).
    Fill the wait with the slides "Same team, new job" and "Guardrails".
-4. The PR `fix: … (#n)`: diff, regression test, `Fixes #n`. Merge it.
-5. `git pull`, restart the backend, repeat Part 2: the card moves to *Done*.
-6. Bug #2 sits a few lines away in the same function. If triage or the fix PR mentions
+4. The PR `fix: … (#n)`: diff, regression test, `Fixes #n`. Don't merge yet.
+5. Bob, new conversation in *Agent* mode:
+   `Check out the pull request that fixes issue #<n>, so I can test the fix locally.`
+   The backend reloads by itself (debug mode; if not, restart it). Reload the page,
+   repeat Part 2: the card moves to *Done*. Say: "I test
+   it before I merge. Bob proposes, I decide."
+6. Merge the PR, then `git switch main && git pull`.
+7. Bug #2 sits a few lines away in the same function. If triage or the fix PR mentions
    it too, say: "Bob found a second one. Participants: that's yours to try." Their
    copies are not affected.
 
@@ -154,20 +160,16 @@ the factory, even if it has cookies."
 
 ## Try it out — slides (3 min)
 
-**"Go back in time":** "Want to build the features yourself with the SDLC team? Copy an
-earlier state into your `main`: the end of Part 1, or Kanban done. Four commands."
-Optional: run them live in your demo copy (`checkpoint/1-kanban`), show that the
-features are gone, and go back with `main`.
-
 **Bug #2 (don't spoil it):** `main` has a second, hidden bug for participants: the due
 date of a todo cannot be cleared (the × next to the date, or emptying the date field,
 does nothing). Cause: `update_todo` in `routes.py` only stores `due_date` when it is
 truthy, so `null` is ignored. Say only: "There is a second bug on main, about due dates.
 Find it, and let your factory fix it."
 
-**"Try it out!":** "Pick a starting point and pick what you want to try: the SDLC team,
-worktrees, bug fixing, the factory, or something new, like a feature factory or Bob as a
-PR reviewer. You don't need a perfect plan: tell Bob what you want and let Bob guide you.
+**"Try it out!":** "Pick what you want to try: build the next features with the SDLC
+team, two of them in parallel with worktrees, find bug number two, or something new,
+like a feature factory or Bob as a PR reviewer. New features bring new bugs between
+features: that's what your factory is for. You don't need a perfect plan: tell Bob what you want and let Bob guide you.
 Even for hard bugs: ask Bob to make hypotheses and test each one in its own subagent,
 in parallel."
 

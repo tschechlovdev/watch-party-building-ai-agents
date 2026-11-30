@@ -92,7 +92,9 @@ Open the PR `fix: … (#n)`:
 
 ## Reset after the demo
 
+Close the fix PR without merging, so the demo bug stays on `main`:
+
 ```bash
-gh pr close <fix-pr> --delete-branch     # keep the demo bug on main
+gh pr close <fix-pr> --delete-branch
 gh issue close <issue>
 ```
