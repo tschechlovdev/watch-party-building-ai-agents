@@ -10,16 +10,24 @@ script: [`BUG-FACTORY-DEMO.md`](BUG-FACTORY-DEMO.md).
 
 ## Timeline (about 60 minutes)
 
-| Time | Part | Slides | Demo | Format |
-|---|---|---|---|---|
-| 0:00 | Intro + Part 0 | Title, agenda, "Your own copy", "What is on main" | Template → own repo | Live |
-| 0:04 | 1 Recap | Part 1 slides (marked *From Part 1*) | **Video 1** Kanban (4 min), **Video 2** worktrees (3 min) | Video |
-| 0:16 | 2 Bug | "All green, and still broken" | Reproduce in the browser | Live |
-| 0:20 | 3 Key + issue | "Hands-on 3: your key first", "Bug or feature?" | Key setup, then the orchestrator files the issue | Live |
-| 0:28 | 4 Factory | Bug Factory section | Triage → auto-fix → PR (+ optional Video 3) | Live |
-| 0:40 | 5 Outlook | Remote agents, "How much autonomy?" | — | Slides |
-| 0:45 | Try it out | "Try it out!" | — | Slides |
-| 0:48 | Q&A | QR code / repo link | — | |
+About 15–20 minutes of slides and videos, then the live demo. After the "Your turn"
+slide we stay in the demo; the slides only come back for takeaways and outlook.
+
+| Time | Slides | What | Format |
+|---|---|---|---|
+| 0:00 | 1–2 | Title, agenda | Slides |
+| 0:01 | 3–6 | Recap of Part 1 (tagged *From Part 1*): SDLC, agent team, the flow | Slides |
+| 0:04 | 7 | **Video 1**: the team builds the Kanban board (4 min) | Video |
+| 0:08 | 8–9 | Worktrees, **Video 2**: three features in parallel (3 min) | Video |
+| 0:12 | 10–11 | "All green, and still broken", "Bug or feature?" | Slides |
+| 0:14 | 12–16 | Bug Factory: factory idea, flow, "The Flow for bugs" (human gates), autonomy | Slides |
+| 0:19 | 17 | "Your turn": QR code, participants create their copy | Slides |
+| 0:20 | — | **Live**: bug → key → orchestrator files the issue → triage → fix → test → merge | Live |
+| 0:45 | 18–19 | Takeaways, outlook | Slides |
+| 0:48 | — | Q&A, participants keep working with WORKSHOP-2.md | |
+
+If you are short on time, skip slide 13 (what is a software factory) and say the
+autonomy message (slide 16) in one sentence while the fix runs.
 
 **For people following live:** a fresh copy of the template already has the bug. They
 can reproduce it (Part 2) without an API key. The Bug Factory needs their own Bob API
@@ -42,10 +50,10 @@ key, set up **before** the orchestrator files the issue (Part 3).
 
 ---
 
-## Part 0 — your own copy (live, 4 min)
+## Your turn — the participants' copy (live, 2 min)
 
-Show **Use this template**, *Include all branches* unticked, then the slide "What is on
-main". Say: "Your copy has the agent team from Part 1 and four features it built since
+On the "Your turn" slide, show **Use this template**, *Include all branches* unticked.
+Say: "Your copy has the agent team from Part 1 and four features it built since
 then. All reviewed, all green. And a bug. That's what today is about."
 
 ## Part 1 — recap and the two videos (12 min)
@@ -88,7 +96,7 @@ Caption: **"Try it yourself: WORKSHOP-2.md → Build it yourself, B"**.
 ### Video 3 (optional) — Bob checks the fix in the browser (2 minutes)
 
 A normal Bob conversation with the Playwright MCP server configured. Show it after
-Part 4 on the slide "Optional: Bob checks the fix in the browser", or skip that slide.
+the live demo, only if there is time. There is no slide for it anymore.
 
 | # | Shot | Show on screen |
 |---|---|---|
@@ -133,7 +141,8 @@ Always before the issue: the factory only reacts to new `bug` issues while it is
 2. Say: "Small, clear, and I am a collaborator: so Bob goes on and fixes it. For a
    complex bug it would stop here and wait for a person to add `bob-fix`."
 3. Actions tab: the fix run with Engineer, Reviewer and the test gate (about 5 min).
-   Fill the wait with the slides "Same team, new job" and "Guardrails".
+   Fill the wait: show the triage comment, and go back to the gates ("Two gates, both
+   human" on slide 15) in one sentence.
 4. The PR `fix: … (#n)`: diff, regression test, `Fixes #n`. Don't merge yet.
 5. Bob, new conversation in *Agent* mode:
    `Check out the pull request that fixes issue #<n>, so I can test the fix locally.`
@@ -147,18 +156,20 @@ Always before the issue: the factory only reacts to new `bug` issues while it is
 
 ---
 
-## Part 5 — slides (5 min)
+## Before the demo, and at the end — slides
 
 **Outlook:** only say what is confirmed about Bob's remote agents. The message: the
 factory light already has the shape (event → agents in the cloud → PR); remote agents
-move the same modes, skills and handoff files off the GitHub runner.
+move the same modes, skills and handoff files off the GitHub runner. Already today, for many agents on
+your own machine: herdr with [bob-herdr-hooks](https://github.com/tschechlovdev/bob-herdr-hooks)
+(link on the outlook slide).
 
 **"How much autonomy?":** "Triage only, fix on request, auto-fix for small bugs, or
 auto-merge without anyone looking. How far you go is your decision; there is no right
 or wrong. Our advice: keep a person as the final gate. Don't go to the dark side of
 the factory, even if it has cookies."
 
-## Try it out — slides (3 min)
+## During the hands-on
 
 **Bug #2 (don't spoil it):** `main` has a second, hidden bug for participants: the due
 date of a todo cannot be cleared (the × next to the date, or emptying the date field,
@@ -166,7 +177,7 @@ does nothing). Cause: `update_todo` in `routes.py` only stores `due_date` when i
 truthy, so `null` is ignored. Say only: "There is a second bug on main, about due dates.
 Find it, and let your factory fix it."
 
-**"Try it out!":** "Pick what you want to try: build the next features with the SDLC
+**Point participants to WORKSHOP-2.md → Try it out:** "Pick what you want to try: build the next features with the SDLC
 team, two of them in parallel with worktrees, find bug number two, or something new,
 like a feature factory or Bob as a PR reviewer. New features bring new bugs between
 features: that's what your factory is for. You don't need a perfect plan: tell Bob what you want and let Bob guide you.
