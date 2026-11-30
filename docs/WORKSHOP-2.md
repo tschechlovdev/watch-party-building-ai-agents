@@ -13,7 +13,7 @@ Each part has the same structure:
 
 - **Watch**: what the presenters show (live or as a short video).
 - **Do it yourself**: the exact steps in your own copy of the repo.
-- **Checkpoint**: what you should have at the end.
+- **Done**: what you should have at the end.
 
 You can follow along live, or do everything later at your own pace.
 
@@ -25,7 +25,7 @@ You can follow along live, or do everything later at your own pace.
 | [3](#part-3--turn-on-the-factory-then-let-the-orchestrator-file-the-issue) | Turn on the factory, then let the orchestrator file the issue | Bob API key, Bob IDE, `gh` |
 | [4](#part-4--the-bug-factory-fixes-it) | The Bug Factory fixes it | Browser |
 | [5](#part-5--outlook-and-how-much-autonomy) | Outlook, and how much autonomy | — |
-| [Try it out](#try-it-out-on-your-own) | Go back in time, build features, more bugs, your own factory | Your choice |
+| [Try it out](#try-it-out-on-your-own) | Build new features, find bug #2, build your own factory | Your choice |
 
 ### What is on `main`
 
@@ -37,27 +37,6 @@ You can follow along live, or do everything later at your own pace.
 | **A bug** | Ticking a todo as done in the list does not move it to *Done* on the board |
 | **A second bug** | Hidden. Find it yourself after the session ([Try it out](#bug-2-find-it-yourself)) |
 | The Bug Factory | `.github/workflows/bob-bug-*.yml`, off until you add your API key (Part 3) |
-
-### Go back in time (optional)
-
-Want to build the features yourself, with the SDLC team? Copy an earlier state into your
-`main`. Each one is a **checkpoint** in the workshop repo:
-
-| Checkpoint | What your `main` gets | Then try |
-|---|---|---|
-| `checkpoint/0-start` | The plain todo app and the agent team (end of Part 1) | [Build the Kanban board](#a-build-the-kanban-board-yourself) |
-| `checkpoint/1-kanban` | + Kanban board | [Features in parallel with worktrees](#b-features-in-parallel-with-git-worktrees) |
-| `main` | + due dates, priorities, search, **the bug** | Back to the start of Part 2 |
-
-Run this in your copy (replace the checkpoint name; use `main` to come back):
-```bash
-git switch main && git pull
-git fetch https://github.com/tschechlovdev/watch-party-building-ai-agents checkpoint/0-start
-git restore --source=FETCH_HEAD --staged --worktree :/
-git commit -m "Go back to checkpoint 0" && git push
-```
-This replaces the tracked files in your `main` with that state. Only this one state comes
-in: your repo has no solution branches that Bob could find.
 
 ---
 
@@ -120,8 +99,8 @@ Not working? Ask Bob in the IDE: `Help me install and log in to Bob Shell.`
 1. Open <https://github.com/tschechlovdev/watch-party-building-ai-agents>.
 2. Click **Use this template → Create a new repository**.
 3. Choose your account as owner and a name, for example `my-agent-team`.
-4. **Leave "Include all branches" unticked.** Your copy gets only `main`: no other
-   states or solutions that Bob could find. You fetch a checkpoint only if you want one.
+4. **Leave "Include all branches" unticked.** Your copy gets only `main`, without the
+   workshop repo's other branches.
 5. Choose *Public* or *Private* and click **Create repository**.
 
 Or do the same in one command:
@@ -166,7 +145,7 @@ cd todo-app/backend && uv run pytest -q && cd ../..
 
 **If a command fails**, ask Bob about that one problem only (see above).
 
-✅ **Checkpoint 0:** your own repo exists, `uv run pytest` passes, Bob shows the
+✅ **Done:** your own repo exists, `uv run pytest` passes, Bob shows the
 SDLC modes.
 
 ---
@@ -183,8 +162,8 @@ videos of how the team built what is on `main` now:
    time, each in its own git worktree with its own Bob. Three PRs, merge conflicts, and
    one tidy-up of the UI afterwards.
 
-Nothing to do here. Your `main` already has the result. Want to do it yourself? See
-[Build it yourself](#build-it-yourself-the-sdlc-team) at the end.
+Nothing to do here. Your `main` already has the result. Want to use the team yourself?
+Build the next features: see [Build it yourself](#build-it-yourself-the-sdlc-team) at the end.
 
 ---
 
@@ -225,7 +204,7 @@ Why? The Kanban feature request says that moving a card to *Done* sets
 in the list only sets `completed`, and `status` stays `todo`. Each feature is correct
 on its own; the bug sits between them.
 
-✅ **Checkpoint 2:** you can reproduce "done in the list, To Do on the board".
+✅ **Done:** you can reproduce "done in the list, To Do on the board".
 
 ---
 
@@ -300,7 +279,7 @@ gh variable list
    writes `bug-reports/<slug>.md` and runs `gh issue create … --label bug`.
 4. Open the issue in the browser: within seconds, "🤖 Bob is triaging this bug" appears.
 
-✅ **Checkpoint 3:** `BOB_API_KEY` and `BOB_ENABLED` are set, and your repo has an issue
+✅ **Done:** `BOB_API_KEY` and `BOB_ENABLED` are set, and your repo has an issue
 with the label `bug` that Bob is triaging.
 
 **Catch up:** create the issue yourself (after steps 1–2):
@@ -357,7 +336,7 @@ tests, not the screen. With the [Playwright MCP server](https://github.com/micro
 configured in Bob, you can ask Bob in the IDE to start the app, tick a todo in the
 list, open the board and confirm (with a screenshot) that the card is in *Done*.
 
-✅ **Checkpoint 4:** a merged fix PR, written by Bob in GitHub Actions.
+✅ **Done:** a merged fix PR, written by Bob in GitHub Actions.
 
 **Cost:** one triage is about 0.8 Bobcoins, a full fix about 2–3. Turn everything off
 with `gh variable set BOB_ENABLED --body false`. More in
@@ -381,23 +360,20 @@ no right or wrong. Our advice: keep a person as the final gate who reviews and m
 
 ## Try it out on your own
 
-The session shows each part once. To get your hands dirty, pick a starting point
-([Go back in time](#go-back-in-time-optional)) and pick what you want to try.
+The session shows each part once. To get your hands dirty, pick what you want to try.
+Everything starts from your `main`.
 **You don't need a perfect plan: tell Bob what you want and let Bob guide you.**
 
-| Try this | Start from | How |
+| Try this | Needs | How |
 |---|---|---|
-| **The SDLC team**: build the Kanban board | `checkpoint/0-start` | [A](#a-build-the-kanban-board-yourself) |
-| **Git worktrees**: features in parallel | `checkpoint/1-kanban` | [B](#b-features-in-parallel-with-git-worktrees) |
-| **A new feature** on top: tags, or an analytics dashboard | `main` | [C](#c-a-new-feature-on-main) |
-| **Bug fixing** with the orchestrator | `main` | Parts 2–3 |
-| **The Bug Factory**: issue → triage → PR | `main` + API key | Part 4 |
-| **Bug #2**: a second bug is hidden on `main`. Find it, report it, let the factory fix it | `main` + API key | [Bug #2](#bug-2-find-it-yourself) |
-| **More bugs**: break something yourself, or report a vague bug, and let the team fix it | `main` | Parts 3–4 |
-| **Change the team**: edit modes and skills in `.bob/`, add a role | any | Ask Bob, see below |
-| **A feature factory**: issues labelled `feature` → PM, Architect, Engineer, Reviewer in GitHub Actions → PR | any + API key | Ask Bob, see below |
-| **Bob as PR reviewer**: a GitHub Action that reviews every pull request | any + API key | Ask Bob, see below |
-| **Hard bugs**: hypotheses, tested in parallel by subagents | `main` | Ask Bob, see below |
+| **The SDLC team**: build a feature, from the remaining requests or your own idea | — | [A](#a-one-feature-the-whole-team), [ideas](#feature-ideas) |
+| **Git worktrees**: two features in parallel | `gh` | [B](#b-features-in-parallel-with-git-worktrees) |
+| **Bug #2**: a second bug is hidden on `main`. Find it, report it, let the factory fix it | API key | [Bug #2](#bug-2-find-it-yourself) |
+| **More bugs**: new features bring new bugs between features. Report them vaguely and let the factory fix them | API key | Parts 3–4 |
+| **Change the team**: edit modes and skills in `.bob/`, add a role | — | Ask Bob, see below |
+| **A feature factory**: issues labelled `feature` → PM, Architect, Engineer, Reviewer in GitHub Actions → PR | API key | Ask Bob, see below |
+| **Bob as PR reviewer**: a GitHub Action that reviews every pull request | API key | Ask Bob, see below |
+| **Hard bugs**: hypotheses, tested in parallel by subagents | — | Ask Bob, see below |
 | **Your own project** or an open-source repo | — | Copy `.bob/` and adapt it |
 
 Prompts to start with (Bob in **Agent** mode, or *Plan* mode first if you want to
@@ -443,12 +419,16 @@ Stuck? Ask Bob in **Ask** mode about the one thing that fails (see
 
 ## Build it yourself: the SDLC team
 
-These are the steps from the two videos in Part 1. They take longer (15–25 minutes per
-feature) and cost more Bobcoins than the bug parts.
+This is what the two videos in Part 1 show, with the next features. A feature takes
+15–25 minutes and costs more Bobcoins than the bug parts.
 
-**Optional first: the feature requests as GitHub issues.** The requests live as files in
-`feature-requests/`. To work from GitHub issues like a real team, create them in your copy
-(features that are already built are skipped). First see what it would create:
+Two feature requests are not built yet: `feature-requests/add-tags.md` and
+`feature-requests/analytics-dashboard.md`. Or take one of the [feature ideas](#feature-ideas)
+below.
+
+**Optional: the feature requests as GitHub issues.** To work from GitHub issues like a real
+team, create them in your copy (features that are already built are skipped). First see
+what it would create:
 ```bash
 ./scripts/create-feature-issues.sh --dry-run
 ```
@@ -458,47 +438,44 @@ Then create one issue per feature, with the label `feature`:
 ```
 Then you can start the orchestrator from an issue URL instead of a file.
 
-### A. Build the Kanban board yourself
-
-Start from `checkpoint/0-start` ([Go back in time](#go-back-in-time-optional)).
+### A. One feature, the whole team
 
 1. In Bob, switch to **SDLC Orchestrator Agent** and send:
    ```text
-   Please run the full workflow for feature-requests/kanban-board.md
+   Please run the full workflow for feature-requests/add-tags.md
    ```
    Or, with issues: `Please run the full workflow for https://github.com/<your-login>/my-agent-team/issues/<n>`
 2. Approve the steps Bob asks for. While it runs, open
-   `feature-workflows/kanban-board-workflow.md` and watch each agent fill in its
-   section. The `current-role:` field shows who is working.
-3. When the orchestrator prints its final report, start the app (see Part 2), switch to
-   **Board** and drag a card to *Done*.
+   `feature-workflows/add-tags-workflow.md` and watch each agent fill in its section.
+   The `current-role:` field shows who is working.
+3. When the orchestrator prints its final report, start the app (see Part 2) and try
+   the feature with the steps from the report.
 4. Open a pull request and merge it into **your** `main`. The orchestrator's final
    report prints these commands. `Closes #<n>` closes the issue when the PR is merged (no
-issues created? use `--body "Kanban board"` instead):
+   issues created? use `--body "Tags"` instead):
    ```bash
-   git add -A && git commit -m "feat: kanban board"
-   git push -u origin feature/kanban-board
-   gh pr create --base main --title "feat: kanban board" --body "Closes #<n>"
+   git add -A && git commit -m "feat: tags"
+   git push -u origin HEAD
+   gh pr create --base main --title "feat: tags" --body "Closes #<n>"
    gh pr merge --merge
    git switch main && git pull
    ```
 
 > **The Engineer says it may not edit `todo-app/`?** Then its subtask ran with the
 > orchestrator's permissions. Switch to **Engineer Agent** yourself and send
-> `Please implement feature-workflows/kanban-board-workflow.md`. When it is done,
+> `Please implement feature-workflows/<slug>-workflow.md`. When it is done,
 > switch back to **SDLC Orchestrator Agent** and send `continue`.
 
 ### B. Features in parallel with git worktrees
 
-Start from `checkpoint/1-kanban` ([Go back in time](#go-back-in-time-optional)) and
-create the feature issues (see above).
+Take two features, for example tags and the analytics dashboard, and create their
+issues (see above).
 
 1. Create one worktree per feature. Each is a separate folder with its own branch,
    sharing the same git history:
    ```bash
-   git worktree add ../my-agent-team-priorities -b feature/add-priorities
-   git worktree add ../my-agent-team-due-dates  -b feature/add-due-dates
-   git worktree add ../my-agent-team-search     -b feature/add-search
+   git worktree add ../my-agent-team-tags      -b feature/add-tags
+   git worktree add ../my-agent-team-analytics -b feature/analytics-dashboard
    ```
 2. Start one Bob per folder and pass the issue URL from **your** repo:
    ```text
@@ -508,7 +485,7 @@ create the feature issues (see above).
      Folder) and switch to **SDLC Orchestrator Agent**.
    - **Bob Shell** (one terminal tab per folder, see [Bob Shell](#bob-shell-optional)):
      ```bash
-     cd ../my-agent-team-priorities
+     cd ../my-agent-team-tags
      bob chat --mode orchestrator-agent "Please run the full workflow for https://github.com/<your-login>/my-agent-team/issues/<n>"
      ```
 3. When a pipeline is done, open its PR from inside that worktree:
@@ -523,32 +500,42 @@ create the feature issues (see above).
    ```
    Resolve the conflicts by hand, or ask Bob there in *Agent* mode: "Resolve the merge
    conflicts in this branch, keep both features." Then `git push` and merge the PR.
-5. Tidy up the UI. Each feature was built without knowing the others, so each one
-   added its own filter row above the list. Ask Bob once, on `main`, in *Agent* mode:
-   ```text
-   The list view has several filter rows stacked on top of each other, one per
-   feature. Combine search, status, priority and due-date filters into one compact
-   toolbar. Only change the layout and styling in the frontend, no behaviour.
-   ```
+5. Use the app with both features. Does everything still fit together, in the UI and
+   in the data? If not, you found the next bug: report it (Parts 3–4).
 6. Clean up the worktrees and their local branches:
    ```bash
-   git worktree remove ../my-agent-team-priorities
-   git worktree remove ../my-agent-team-due-dates
-   git worktree remove ../my-agent-team-search
-   git branch -d feature/add-priorities feature/add-due-dates feature/add-search
+   git worktree remove ../my-agent-team-tags
+   git worktree remove ../my-agent-team-analytics
+   git branch -d feature/add-tags feature/analytics-dashboard
    ```
 
-> 💡 Running three pipelines at once uses three times the Bobcoins. One or two
-> parallel features are enough to see the idea.
+> 💡 Two pipelines at once use twice the Bobcoins.
 
-### C. A new feature on `main`
+### Feature ideas
 
-Two feature requests are not built yet: `feature-requests/add-tags.md` and
-`feature-requests/analytics-dashboard.md`. Or write your own. Then, in
-**SDLC Orchestrator Agent**:
+Pick one, or bring your own. You don't have to write the request yourself: ask Bob in
+**Agent** mode, for example:
 ```text
-Please run the full workflow for feature-requests/add-tags.md
+Write a feature request for recurring todos in feature-requests/, in the same format
+as the others: summary, motivation, proposed behaviour, acceptance criteria, out of scope.
 ```
+Then build it with [A](#a-one-feature-the-whole-team), or run
+`./scripts/create-feature-issues.sh` to turn it into a GitHub issue first.
+
+| Idea | What it adds | Watch out for |
+|---|---|---|
+| **Subtasks** | A checklist inside a todo | Is a todo done when all subtasks are done? |
+| **Recurring todos** | Daily or weekly todos that come back when done | Due dates, the board, and "done" |
+| **Notes** | A longer description per todo, shown when you open it | Search: does it find text in notes? |
+| **Clear completed** | One button that deletes all done todos | Done in the list vs *Done* on the board |
+| **Undo delete** | "Todo deleted · Undo" for a few seconds | The board and filters after undo |
+| **WIP limit** | At most N cards in *In Progress* on the board | What happens when the list changes a status? |
+| **Export / import** | Download all todos as JSON or CSV, upload them again | Priorities, due dates and status round-trip |
+| **Dark mode** | A light/dark switch that is remembered | Priority and due-date colours stay readable |
+| **Keyboard shortcuts** | `n` new todo, `/` search, `b` board | Shortcuts while typing in a field |
+
+The right column is a hint: new features often meet old ones in places nobody specified.
+That is where the next bug for your factory comes from.
 
 ---
 

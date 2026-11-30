@@ -18,7 +18,7 @@ script: [`BUG-FACTORY-DEMO.md`](BUG-FACTORY-DEMO.md).
 | 0:20 | 3 Key + issue | "Hands-on 3: your key first", "Bug or feature?" | Key setup, then the orchestrator files the issue | Live |
 | 0:28 | 4 Factory | Bug Factory section | Triage → auto-fix → PR (+ optional Video 3) | Live |
 | 0:40 | 5 Outlook | Remote agents, "How much autonomy?" | — | Slides |
-| 0:45 | Try it out | "Go back in time", "Try it out!" | — | Slides |
+| 0:45 | Try it out | "Try it out!" | — | Slides |
 | 0:48 | Q&A | QR code / repo link | — | |
 
 **For people following live:** a fresh copy of the template already has the bug. They
@@ -36,10 +36,6 @@ key, set up **before** the orchestrator files the issue (Part 3).
   wrong live.
 - [ ] Your Bob API key in your password manager. Never show its value on screen.
 - [ ] The workshop repo has `BOB_ENABLED=true` (`gh variable list -R tschechlovdev/watch-party-building-ai-agents`).
-- [ ] **Checkpoints are current.** The go-back command copies *all* files of a checkpoint,
-  including `docs/` and `.bob/`. If `main` changed after a checkpoint was made, rebuild
-  it: take `main` and put the app code of that state on top (`todo-app/`,
-  `feature-workflows/`, `feature-requests/`). Test it once in a fresh copy.
 - [ ] Bob IDE: a fresh conversation in *SDLC Orchestrator Agent* mode, font size large.
 - [ ] Browser tabs: your live copy (Issues, Actions, Pull requests), bob.ibm.com
   (API keys page), the app on `localhost:5173`, and the backup fix PR.
@@ -59,7 +55,7 @@ The slides from Part 1 carry a *From Part 1* tag: go through them quickly. Then:
 
 ### Video 1 — The Kanban feature (4 minutes, already recorded)
 
-Caption: **"Build it yourself: WORKSHOP-2.md → Build it yourself, A"**. The setup check
+Caption: **"Try it yourself: WORKSHOP-2.md → Build it yourself, A"**. The setup check
 in the video says *17 passed*: that was the state before the features. On today's `main`
 it is 93. Cut that shot or say so.
 
@@ -76,7 +72,7 @@ it is 93. Cut that shot or say so.
 
 ### Video 2 — Three features in parallel (3 minutes, already recorded)
 
-Caption: **"Build it yourself: WORKSHOP-2.md → Build it yourself, B"**.
+Caption: **"Try it yourself: WORKSHOP-2.md → Build it yourself, B"**.
 
 | # | Shot | Show on screen | Say |
 |---|---|---|---|
@@ -164,20 +160,16 @@ the factory, even if it has cookies."
 
 ## Try it out — slides (3 min)
 
-**"Go back in time":** "Want to build the features yourself with the SDLC team? Copy an
-earlier state into your `main`: the end of Part 1, or Kanban done. Four commands."
-Optional: run them live in your demo copy (`checkpoint/1-kanban`), show that the
-features are gone, and go back with `main`.
-
 **Bug #2 (don't spoil it):** `main` has a second, hidden bug for participants: the due
 date of a todo cannot be cleared (the × next to the date, or emptying the date field,
 does nothing). Cause: `update_todo` in `routes.py` only stores `due_date` when it is
 truthy, so `null` is ignored. Say only: "There is a second bug on main, about due dates.
 Find it, and let your factory fix it."
 
-**"Try it out!":** "Pick a starting point and pick what you want to try: the SDLC team,
-worktrees, bug fixing, the factory, or something new, like a feature factory or Bob as a
-PR reviewer. You don't need a perfect plan: tell Bob what you want and let Bob guide you.
+**"Try it out!":** "Pick what you want to try: build the next features with the SDLC
+team, two of them in parallel with worktrees, find bug number two, or something new,
+like a feature factory or Bob as a PR reviewer. New features bring new bugs between
+features: that's what your factory is for. You don't need a perfect plan: tell Bob what you want and let Bob guide you.
 Even for hard bugs: ask Bob to make hypotheses and test each one in its own subagent,
 in parallel."
 
