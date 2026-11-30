@@ -138,9 +138,14 @@ Always before the issue: the factory only reacts to new `bug` issues while it is
    complex bug it would stop here and wait for a person to add `bob-fix`."
 3. Actions tab: the fix run with Engineer, Reviewer and the test gate (about 5 min).
    Fill the wait with the slides "Same team, new job" and "Guardrails".
-4. The PR `fix: … (#n)`: diff, regression test, `Fixes #n`. Merge it.
-5. `git pull`, restart the backend, repeat Part 2: the card moves to *Done*.
-6. Bug #2 sits a few lines away in the same function. If triage or the fix PR mentions
+4. The PR `fix: … (#n)`: diff, regression test, `Fixes #n`. Don't merge yet.
+5. Bob, new conversation in *Agent* mode:
+   `Check out the pull request that fixes issue #<n>, so I can test the fix locally.`
+   The backend reloads by itself (debug mode; if not, restart it). Reload the page,
+   repeat Part 2: the card moves to *Done*. Say: "I test
+   it before I merge. Bob proposes, I decide."
+6. Merge the PR, then `git switch main && git pull`.
+7. Bug #2 sits a few lines away in the same function. If triage or the fix PR mentions
    it too, say: "Bob found a second one. Participants: that's yours to try." Their
    copies are not affected.
 
