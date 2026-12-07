@@ -60,6 +60,8 @@ The state at the end of Part 1 (plain todo app + agent team) is on the branch
 
 ### Features: the SDLC pipeline
 
+![The agentic SDLC team: the orchestrator calls PM, Architect, Engineer and Reviewer, which share one markdown workflow file](docs/images/sdlc-team-flow.png)
+
 ```text
 Feature request (.md file or GitHub issue)
     ↓
@@ -75,6 +77,8 @@ Reviewer (read-only): Approved → PR  |  Changes Required → Engineer again (m
 ```
 
 ### Bugs: the Bug Factory in GitHub Actions
+
+![The bug-fixing team: GitHub Actions calls Triage, Engineer and Reviewer, with two human gates before a fix starts and before merge](docs/images/bug-factory-flow.png)
 
 ```text
 Issue with label `bug` (often a vague one-liner)
